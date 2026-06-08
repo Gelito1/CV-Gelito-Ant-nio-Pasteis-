@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Curriculum Vitae - Gelito António Pasteis</title>
+    <style>
+        /* Configurações Globais e Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Contentor Principal Moderno */
+        .cv-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.02);
+            overflow: hidden;
+            display: table;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* --- COLUNA ESQUERDA (BARRA LATERAL) --- */
+        .sidebar {
+            display: table-cell;
+            width: 35%;
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            padding: 45px 35px;
+            vertical-align: top;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .profile-name {
+            font-size: 22pt;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #ffffff;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+        }
+
+        .sidebar-title {
+            font-size: 10pt;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #38bdf8;
+            margin: 35px 0 15px 0;
+            font-weight: 700;
+        }
+
+        .sidebar-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .contact-item {
+            font-size: 10pt;
+            margin-bottom: 16px;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .contact-item strong {
+            color: #ffffff;
+            display: block;
+            margin-bottom: 3px;
+            font-size: 9pt;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-item a {
+            color: #38bdf8;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            word-break: break-all;
+        }
+
+        .contact-item a:hover {
+            color: #7dd3fc;
+        }
+
+        /* Seletor de Idiomas */
+        .lang-switch-box {
+            display: flex;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 4px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 10px;
+            backdrop-filter: blur(8px);
+        }
+
+        .lang-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            padding: 8px;
+            font-size: 9.5pt;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .lang-btn:hover {
+            color: #ffffff;
+        }
+
+        .lang-btn.active {
+            background: #0077b5;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 119, 181, 0.3);
+        }
+
+        .sidebar-list {
+            list-style: none;
+        }
+
+        .sidebar-list li {
+            font-size: 10pt;
+            margin-bottom: 12px;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 8px 14px;
+            border-radius: 8px;
+            border-left: 3px solid #38bdf8;
+        }
+
+        /* --- COLUNA DIREITA --- */
+        .main-content {
+            display: table-cell;
+            width: 65%;
+            padding: 50px 50px;
+            vertical-align: top;
+            background: #ffffff;
+        }
+
+        .main-role {
+            font-size: 13pt;
+            font-weight: 700;
+            color: #0077b5;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 35px;
+            display: inline-block;
+            background: rgba(0, 119, 181, 0.06);
+            padding: 6px 16px;
+            border-radius: 30px;
+        }
+
+        h2 {
+            font-size: 12pt;
+            color: #0f172a;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 40px 0 18px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f1f5f9;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #0077b5;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 11pt;
+            color: #475569;
+            text-align: justify;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .experience-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 18px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .experience-card:hover {
+            transform: translateY(-2px);
+            background: #ffffff;
+            box-shadow: 0 12px 20px rgba(15, 23, 42, 0.04);
+            border-color: #cbd5e1;
+        }
+
+        .experience-card strong {
+            color: #0f172a;
+            font-size: 11.5pt;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .experience-card .meta-info {
+            font-size: 9.5pt;
+            color: #0077b5;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .experience-card .bullet-point {
+            font-size: 10.5pt;
+            color: #475569;
+            display: block;
+            margin-bottom: 6px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .experience-card .bullet-point::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #0077b5;
+        }
+
+        /* Regras de Visualização Dinâmica dos Idiomas */
+        .lang-en, .lang-pt {
+            display: none !important;
+        }
+
+        body.en-active .lang-en { display: block !important; }
+        body.en-active span.lang-en, body.en-active strong.lang-en { display: inline !important; }
+        
+        body.pt-active .lang-pt { display: block !important; }
+        body.pt-active span.lang-pt, body.pt-active strong.lang-pt { display: inline !important; }
+
+        /* CONFIGURAÇÃO EXCLUSIVA DE IMPRESSÃO (PRINT/PDF) */
+        @media print {
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+            }
+            .cv-wrapper {
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .lang-switch-box, .sidebar-title:first-of-type {
+                display: none !important; /* Esconde o seletor no PDF */
+            }
+        }
+    </style>
+</head>
+<body class="pt-active"> <!-- Predefinido em Português para facilitar -->
+
+<div class="cv-wrapper">
+
+    <!-- COLUNA ESQUERDA -->
+    <div class="sidebar">
+        <div class="profile-name">Gelito António Pasteis</div>
+        
+        <!-- SELETOR DE IDIOMAS (Invisível no PDF) -->
+        <div class="sidebar-title">Language / Idioma</div>
+        <div class="lang-switch-box">
+            <button class="lang-btn" id="btn-en" onclick="switchLang('en')">🇬🇧 EN</button>
+            <button class="lang-btn active" id="btn-pt" onclick="switchLang('pt')">🇵🇹 PT</button>
+        </div>
+
+        <!-- CONTACTOS -->
+        <div class="sidebar-title lang-en">Channels & Contact</div>
+        <div class="sidebar-title lang-pt">Canais e Contacto</div>
+        
+        <div class="contact-item">
+            <strong>Email</strong>
+            <a href="mailto:gelitontn1@gmail.com">gelitontn1@gmail.com</a>
+        </div>
+        <div class="contact-item">
+            <strong class="lang-en">Phone / WhatsApp</strong><strong class="lang-pt">Telefone / WhatsApp</strong>
+            +258 85 135 5339
+        </div>
+        <div class="contact-item">
+            <strong class="lang-en">Location</strong><strong class="lang-pt">Localização</strong>
+            Maputo, Mozambique
+        </div>
+        <div class="contact-item">
+            <strong>LinkedIn</strong>
+            <a href="https://www.linkedin.com/in/gelito-ant%C3%B3nio-pasteis-39337833b" target="_blank">Visitar Perfil</a>
+        </div>
+
+        <!-- COMPETÊNCIAS -->
+        <div class="sidebar-title lang-en">Core Toolkit</div>
+        <div class="sidebar-title lang-pt">Competências</div>
+        <ul class="sidebar-list">
+            <li>HTML5 / CSS3 / JavaScript</li>
+            <li>Responsive Interface Design</li>
+            <li>Conversion Landing Pages</li>
+            <li>WordPress Management</li>
+            <li>IT Technical Support</li>
+            <li>Windows OS Optimization</li>
+            <li>Hardware Diagnostics</li>
+            <li>Basic Networking</li>
+        </ul>
+
+        <div class="sidebar-title lang-en">Soft Skills</div>
+        <div class="sidebar-title lang-pt">Atributos</div>
+        <ul class="sidebar-list">
+            <li class="lang-en">Agile Problem Solving</li>
+            <li class="lang-pt">Resolução de Problemas</li>
+            <li class="lang-en">Autonomous Adaptation</li>
+            <li class="lang-pt">Capacidade de Adaptação</li>
+            <li class="lang-en">Continuous Learning</li>
+            <li class="lang-pt">Rápida Aprendizagem</li>
+        </ul>
+    </div>
+
+    <!-- COLUNA DIREITA -->
+    <div class="main-content">
+        <div class="main-role lang-en">Web Developer & IT Support Technician</div>
+        <div class="main-role lang-pt">Web Developer & Técnico de TI</div>
+
+        <!-- RESUMO PROFISSIONAL -->
+        <h2 class="lang-en">Professional Summary</h2>
+        <h2 class="lang-pt">Resumo Profissional</h2>
+        <p class="lang-en">
+            Web Developer and IT Technician with proven experience in front-end interface development and systems technical support. I design responsive websites and conversion-focused landing pages leveraging HTML, CSS, and basic JavaScript. Experienced in installing and configuring Windows operating systems, computer maintenance, and general technical support. Recognized for rapid learning abilities, effective problem-solving, and seamless adaptability to diverse technological environments.
+        </p>
+        <p class="lang-pt">
+            Web Developer e Técnico de TI com experiência em desenvolvimento de interfaces front-end e suporte técnico de sistemas. Crio websites responsivos e landing pages focadas em conversão utilizando HTML, CSS e JavaScript básico. Tenho experiência em instalação e configuração de sistemas Windows, manutenção de computadores e suporte técnico geral. Destaco-me pela rápida aprendizagem, resolução de problemas e capacidade de adaptação a diferentes ambientes tecnológicos.
+        </p>
+
+        <!-- ÁREAS DE ATUAÇÃO -->
+        <h2 class="lang-en">Areas of Expertise</h2>
+        <h2 class="lang-pt">Áreas de Atuação</h2>
+        
+        <div class="experience-card">
+            <strong class="lang-en">Web Development & Interface Architecture</strong>
+            <strong class="lang-pt">Desenvolvimento Web & Arquitetura de Interfaces</strong>
+            <span class="meta-info">Front-end & Campaigns</span>
+            <span class="bullet-point lang-en">Design and architecture of modern institutional or personal websites with optimal responsiveness.</span>
+            <span class="bullet-point lang-en">Engineering strategic landing pages optimized for digital conversion pipelines and business campaigns.</span>
+            <span class="bullet-point lang-en">Foundational interface refinement using native HTML5, CSS3, JavaScript, and WordPress systems.</span>
+            <span class="bullet-point lang-pt">Criação e arquitetura de websites institucionais ou pessoais com total responsividade.</span>
+            <span class="bullet-point lang-pt">Desenvolvimento de landing pages estratégicas focadas em conversão para negócios e campanhas.</span>
+            <span class="bullet-point lang-pt">Refinamento básico de interfaces utilizando HTML5, CSS3, JavaScript e ecossistemas WordPress.</span>
+        </div>
+
+        <div class="experience-card">
+            <strong class="lang-en">IT Technical Operations & Support</strong>
+            <strong class="lang-pt">Suporte Técnico & Operações de TI</strong>
+            <span class="meta-info">Infrastructure & Systems</span>
+            <span class="bullet-point lang-en">Providing agile technical support through both remote assistance pipelines and on-site troubleshooting.</span>
+            <span class="bullet-point lang-en">Clean installation, licensing deployment, and structural optimization of Windows operating environments.</span>
+            <span class="bullet-point lang-en">Full preventative and corrective computer hardware maintenance, diagnostics, and basic networking setup.</span>
+            <span class="bullet-point lang-pt">Prestação de suporte técnico ágil através de canais de assistência remota e presencial.</span>
+            <span class="bullet-point lang-pt">Instalação limpa, configuração de licenciamento e otimização estrutural de ambientes Windows.</span>
+            <span class="bullet-point lang-pt">Manutenção preventiva e corretiva completa de hardware, diagnóstico de falhas e noções de redes.</span>
+        </div>
+
+        <!-- FORMAÇÃO CONTÍNUA -->
+        <h2 class="lang-en">Continuous Education</h2>
+        <h2 class="lang-pt">Formação Contínua</h2>
+        <p class="lang-en">
+            Ongoing dedication to Web Development frameworks and IT support methodologies, with a strict focus on front-end architecture best practices, clean code structure, and efficient digital asset implementation.
+        </p>
+        <p class="lang-pt">
+            Estudo contínuo em Web Development e suporte de TI, com foco em boas práticas de desenvolvimento front-end, estrutura de código limpo e implementação de soluções digitais eficientes.
+        </p>
+
+        <!-- OBJETIVO -->
+        <h2 class="lang-en">Career Goal</h2>
+        <h2 class="lang-pt">Objetivo Profissional</h2>
+        <p class="lang-en">
+            To operate as a Junior Web Developer or IT Support Technician within professional or remote ecosystems, contributing to impactful digital workflows and scalable user solutions inside global teams.
+        </p>
+        <p class="lang-pt">
+            Atuar como Web Developer Júnior ou Técnico de Suporte de TI em ambientes profissionais ou remotos, contribuindo para o desenvolvimento de soluções digitais e suporte tecnológico eficiente em equipas globais.
+        </p>
+    </div>
+</div>
+
+<!-- SCRIPT CORRIGIDO PARA CONVERSÃO ESTÁTICA -->
+<script>
+    function switchLang(lang) {
+        const body = document.body;
+        const btnEn = document.getElementById('btn-en');
+        const btnPt = document.getElementById('btn-pt');
+
+        if (lang === 'en') {
+            body.classList.add('en-active');
+            body.classList.remove('pt-active');
+            btnEn.classList.add('active');
+            btnPt.classList.remove('active');
+        } else {
+            body.classList.add('pt-active');
+            body.classList.remove('en-active');
+            btnPt.classList.add('active');
+            btnEn.classList.remove('active');
+        }
+    }
+</script>
+
+</body>
+</html>
